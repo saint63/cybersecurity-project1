@@ -1,0 +1,9 @@
+<h1>Student Dashboard</h1>
+<p>Logged in as: {{ request.user.username }}</p>
+<p>Welcome, {{ student.name }}</p>
+<p>Email: {{ student.email }}</p>
+<p>Grade: {{ student.grade }}</p>
+<form method="post" action="/accounts/logout/">
+    {% csrf_token %}
+    <button type="submit">Log out</button>
+</form>
