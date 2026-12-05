@@ -18,10 +18,11 @@ def student_detail(request, student_id):
     
     try:
         # A01 - Broken Access Control Fix  
-        student = get_object_or_404(Student, id=student_id, user=request.user)
+       # student = get_object_or_404(Student, id=student_id, user=request.user)
+         student = get_object_or_404(Student, id=student_id)
     except Http404:
         # A09 - Security Logging and Monitoring Failures Fix        
-        logger.warning("Student record access denied or unavailable: user=%s resource=%s", request.user.id, student_id)
+        #logger.warning("Student record access denied or unavailable: user=%s resource=%s", request.user.id, student_id)
         raise
     return render(request, 'dashboard.html', {'student': student})
 
@@ -30,14 +31,12 @@ def search(request):
     query = request.GET.get('q', '')
 
     with connection.cursor() as cursor:
-        #sql = f"SELECT * FROM students_student WHERE name = '{query}'"
-        #cursor.execute(sql)
+        sql = f"SELECT * FROM students_student WHERE name = '{query}'"
+        cursor.execute(sql)
 
-        #sql = "SELECT * FROM students_student WHERE name = %s"
-        #cursor.execute(sql, [query])
         # A03 - SQL Injection Fix
-        sql = "SELECT * FROM students_student WHERE name = %s AND user_id = %s"
-        cursor.execute(sql, [query, request.user.id])
+        #sql = "SELECT * FROM students_student WHERE name = %s AND user_id = %s"
+        #cursor.execute(sql, [query, request.user.id])
         results = cursor.fetchall()
 
     return HttpResponse(str(results))

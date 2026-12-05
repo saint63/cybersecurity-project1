@@ -21,8 +21,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
+# A02 - Cryptographic Failures (Vulnerability)
+SECRET_KEY = "insecure-demo-key"
+
 # A02 - Cryptographic Failure Fix
-SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
+#SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -40,7 +43,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'students',
-    'axes',
+    # 'axes',
 ]
 
 MIDDLEWARE = [
@@ -51,7 +54,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'axes.middleware.AxesMiddleware',
+    # 'axes.middleware.AxesMiddleware',
 ]
 
 ROOT_URLCONF = 'studentportal.urls'
@@ -133,34 +136,34 @@ MAILERS = {
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/accounts/login/'
 # A07 - Identification and Authentication Failures Fix
-AUTHENTICATION_BACKENDS = [
-    'axes.backends.AxesStandaloneBackend',
-    'django.contrib.auth.backends.ModelBackend',
-]
-AXES_FAILURE_LIMIT = 5
-AXES_COOLOFF_TIME = 1
+# AUTHENTICATION_BACKENDS = [
+#     'axes.backends.AxesStandaloneBackend',
+#     'django.contrib.auth.backends.ModelBackend',
+# ]
+# AXES_FAILURE_LIMIT = 5
+# AXES_COOLOFF_TIME = 1
 # A09 - Security Logging and Monitoring Failures Fix
-LOGGING = {
-    'version': 1,
-    'disable_existing_loggers': False,
-        'formatters': {
-        'security': {
-            'format': '%(asctime)s %(levelname)s %(message)s',
-        },
-    },
-        'handlers': {
-        'security_file': {
-            'level': 'WARNING',
-            'class': 'logging.FileHandler',
-            'filename': BASE_DIR / 'security.log',
-            'formatter': 'security',
-        },
-    },
-        'loggers': {
-        'students.security': {
-            'handlers': ['security_file'],
-            'level': 'WARNING',
-            'propagate': False,
-        },
-    },
-}
+# LOGGING = {
+#     'version': 1,
+#     'disable_existing_loggers': False,
+#         'formatters': {
+#         'security': {
+#             'format': '%(asctime)s %(levelname)s %(message)s',
+#         },
+#     },
+#         'handlers': {
+#         'security_file': {
+#             'level': 'WARNING',
+#             'class': 'logging.FileHandler',
+#             'filename': BASE_DIR / 'security.log',
+#             'formatter': 'security',
+#         },
+#     },
+#         'loggers': {
+#         'students.security': {
+#             'handlers': ['security_file'],
+#             'level': 'WARNING',
+#             'propagate': False,
+#         },
+#     },
+# }

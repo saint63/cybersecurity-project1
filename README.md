@@ -91,3 +91,8 @@ Follow these steps:
 ## Security Notice
 
 This application was created for cybersecurity education only. It contains intentional security vulnerabilities for demonstration purposes. It uses fictional student information and must NOT be deployed in production.
+
+## Dependency between A01 and A09
+1. A01 decides whether a student is authorized to access a specific student record while A09 records denied or unavailable student record requests in security.log.
+2. A01 must be enabled when reproducing the unauthorized access logging evidence for A09.
+3. The A09 fix consists of the logging statement in students/views.py and the logging configuration in studentportal/settings.py.
