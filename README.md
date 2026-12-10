@@ -61,7 +61,7 @@ These are the steps needed:
 7. Click save
 8. Ensure Active is checked, while Staff status and Superuser status remain unchecked.
 9. Click Save again.
-10. Repeat the process to create another user named Mary.
+10. Repeat the process to create another user named mary.
 
 ### 7. Create and link student records
 
@@ -73,17 +73,18 @@ Follow these steps:
 5. Click Save.
 6. Repeat the process for Mary, selecting mary in the User field.
 
-Field   Student1            Student 2
-Name    John Smith          Mary Johnson
-Email   john@example.com    mary@example.com
-Grade   85                  92
-User    john                mary
+| Field | Student 1 | Student 2 |
+|---|---|---|
+| Name | John Smith | Mary Johnson |
+| Email | john@example.com | mary@example.com |
+| Grade | 85 | 92 |
+| User | john | mary |
 
 ### 8. Log in as a student
 
 Follow these steps:
 1. Log out of the administrator account.
-2. Open http:// 127.0.0.1.8000/accounts/login/
+2. Open http://127.0.0.1:8000/accounts/login/
 3. Log in using John's username and test password.
 4. Verify that John's dashboard displays his name, email, and grade.
 5. Log out and repeat the process using Mary's account.
