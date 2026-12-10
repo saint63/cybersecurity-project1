@@ -18,13 +18,13 @@ python -m pip install -r requirements.txt
 ### 2. Configure the secret key (Window Powershell)
 
 ```powershell
-$env:DJANGO_SECRET_KEY = python -c "from django.core.management.utils import get_random_sec
+$env:DJANGO_SECRET_KEY = python -c "from django.core.management.utils import get_random_secret_key;print(get_random_secret_key())"
 ```
 
 ### Alternative: Configure the secret key (Linux/macOS)
 
 ```bash
-export DJANGO_SECRET_KEY="$(python3 -c 'from django.core.management.utils import get_random)
+export DJANGO_SECRET_KEY="$(python3 -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())')"
 ```
 
 ### 3. Apply database migration
